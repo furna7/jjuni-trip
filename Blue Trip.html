@@ -118,6 +118,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .kpin.sel{width:40px;height:40px;border-color:#DDA15E;font-size:16px}
 .kpin.dim{opacity:.75;width:24px;height:24px;font-size:12px;border-width:2px}
 .pinhit{cursor:pointer}
+.kstat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--sub);text-align:center;padding:20px;z-index:2}
+.kstat[hidden],.kon .kstat{display:none}
+.kretry{border:0;background:var(--blue);color:var(--onp);border-radius:999px;min-height:40px;padding:0 18px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .keynote{border-radius:24px !important;margin:8px 16px 0;font-size:13px;background:var(--coral2);color:var(--coral);padding:8px 12px;border-radius:10px}
 /* 검색 */
 .search{padding:14px 16px 4px}
@@ -208,7 +211,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .app{overflow-x:clip;position:relative;z-index:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.mbtn:hover,.btn:hover{transform:none}}
 </style>
-<script src="config.js"></script>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -219,7 +221,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 
 <script>
 {
-const KAKAO_KEY=(window.KAKAO_KEY||"").trim();
+let KAKAO_KEY="";let KSTATE="loading"; /* loading | ready | nokey | fail */
 /* ---------- 아이콘 ---------- */
 const SV=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I={
@@ -367,7 +369,7 @@ function viewTrips(){
 function itemPlace_(t,i){const keep=T;T=t;const p=itemPlace(i);T=keep;return (i.base||i.k==="stay"||i.name==="귀가")?null:p.name}
 
 /* ================= 여행 만들기 ================= */
-let NOV=[];
+let NOV=[],NPEND='';
 function viewNew(){
  NEWBASE=null;NLIVE=[];NOV=[];nmark=null;
  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -380,18 +382,13 @@ function viewNew(){
    <div class="sbox">${SV(I.search)}<input id="nq" placeholder="숙소 이름, 지역, 주소 검색" autocomplete="off"><button type="button" id="nqb">검색</button></div></div>
  </form></div>
  <div class="mapbox" id="nbox"><div class="kmap" id="nmap" aria-label="카카오 지도"></div><div class="mt" id="nmt"><button type="button" data-nmt="road" class="${mtype==='road'?'on':''}">일반</button><button type="button" data-nmt="sky" class="${mtype==='sky'?'on':''}">위성</button></div>
-  <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="none"><rect width="400" height="300" style="fill:var(--map)"/><text x="200" y="154" text-anchor="middle" font-size="14" style="fill:var(--sub)">카카오 지도를 불러오는 중이에요</text></svg>
+  <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="none"><rect width="400" height="300" style="fill:var(--map)"/></svg><div class="kstat" id="kstat"></div>
   <span class="maplabel" id="nlabel">검색하거나 지도를 눌러 위치를 고르세요</span></div>
  <div class="sec"><div id="npick"></div><div id="nres"></div>
   <button class="btn" type="submit" form="nf" style="margin-top:14px">${SV(I.create)}여행 만들고 장소 담기</button>
   <p class="note">숙소를 안 정해도 만들 수 있어요. 다음 화면에서 지도로 장소를 검색해 날짜별로 담습니다.</p></div>`;
- if(K)initNewMap();
- const doSearch=()=>{const q=document.getElementById('nq').value.trim();if(!q){document.getElementById('nq').focus();return}
-  if(!K){NLIVE=[{name:q,addr:q,c:'stay',ic:'bed'}];renderNres('카카오 지도가 없어 위치 없이 이름만 저장돼요');return}
-  const S=kakao.maps.services;
-  new S.Places().keywordSearch(q,(data,s)=>{if(s===S.Status.OK){NLIVE=data.slice(0,10).map(toLive);renderNres(`"${q}" 검색 결과`);return}
-   new S.Geocoder().addressSearch(q,(r,s2)=>{NLIVE=s2===S.Status.OK?r.slice(0,6).map(a=>({name:a.address_name,lat:+a.y,lng:+a.x,addr:a.road_address?a.road_address.address_name:a.address_name,area:a.address_name.split(' ').slice(1,3).join(' '),c:'custom',ic:'pin',cat:'주소'})):[];renderNres(`"${q}" 주소 검색 결과`)})});
- };
+ if(K)initNewMap();kstatus();
+ const doSearch=()=>{const q=document.getElementById('nq').value.trim();if(!q){document.getElementById('nq').focus();return}newSearch(q)};
  document.getElementById('nqb').onclick=doSearch;
  document.getElementById('nq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doSearch()}};
  document.getElementById('nmt').onclick=e=>{const b=e.target.closest('[data-nmt]');if(!b||!nmap)return;mtype=b.dataset.nmt;setType(nmap,mtype);document.querySelectorAll('#nmt button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -406,6 +403,14 @@ function viewNew(){
   TRIPS.push({id,title,start:document.getElementById('ns').value,people:document.getElementById('np').value.trim(),base,days,checks:{},cost:{},created:Date.now()});
   saveTrips();toast('여행을 만들었어요. 지도에서 장소를 찾아 담아 보세요');go('t-'+id)};
 }
+function newSearch(q){
+ if(!K){NPEND=q;const el=document.getElementById('nres');
+  if(KSTATE==='loading'){el.innerHTML='<p class="note">지도를 불러오면 바로 검색할게요…</p>';return}
+  NLIVE=[{name:q,addr:q,c:'stay',ic:'bed',cat:'이름만 저장'}];renderNres('지도를 쓸 수 없어 이름만 저장돼요');return}
+ const S=kakao.maps.services,el=document.getElementById('nres');el.innerHTML='<p class="note">지도에서 찾는 중…</p>';
+ const lb=document.getElementById('nlabel');if(lb)lb.textContent=`"${q}" 검색 중`;
+ new S.Places().keywordSearch(q,(data,s)=>{if(s===S.Status.OK){NEWBASE=null;renderPick();NLIVE=data.slice(0,10).map(toLive);renderNres(`"${q}" 검색 결과`);if(lb)lb.textContent='핀이나 목록에서 고르세요';return}
+  new S.Geocoder().addressSearch(q,(r,s2)=>{NEWBASE=null;renderPick();NLIVE=s2===S.Status.OK?r.slice(0,6).map(a=>({name:a.address_name,lat:+a.y,lng:+a.x,addr:a.road_address?a.road_address.address_name:a.address_name,area:a.address_name.split(' ').slice(1,3).join(' '),c:'custom',ic:'pin',cat:'주소'})):[];renderNres(`"${q}" 주소 검색 결과`);if(lb)lb.textContent=NLIVE.length?'핀이나 목록에서 고르세요':'결과가 없어요'})})}
 function pickBase(i){const r=NLIVE[i];if(!r)return;NEWBASE=clone(r);renderPick();renderNres();
  const lb=document.getElementById('nlabel');if(lb)lb.textContent='숙소가 정해졌어요';
  document.getElementById('npick').scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -437,13 +442,13 @@ function viewPlanner(){
  <div class="mapbox" id="pbox"><div id="kmap" class="kmap" aria-label="카카오 지도"></div><div class="mt" id="mt"><button data-mt="road" class="${mtype==='road'?'on':''}">일반</button><button data-mt="sky" class="${mtype==='sky'?'on':''}">위성</button></div>
   <svg id="map" class="fb" role="img" aria-label="일정 경로 개략도"></svg>
   <div class="mapbtns"><a class="mb" id="nvAll" href="#">네이버 지도</a><a class="mb k" id="kkAll" href="#">카카오 위성</a></div><span class="maplabel">번호를 누르면 상세 보기</span></div>
- ${KAKAO_KEY?'':'<p class="keynote">카카오 키(config.js)가 없어 개략도로 보여요. 실시간 검색은 네이버·카카오 링크를 쓰세요.</p>'}
+ <p class="keynote" id="pnote" hidden></p>
  <section class="search" aria-label="장소 검색"><form class="sbox" id="sform">${SV(I.search)}<input id="q" type="search" placeholder="음식점, 카페, 관광지, 주소 검색" autocomplete="off"><button type="submit">검색</button></form>
   <div class="filters" id="filters"></div><div id="results"></div></section>
  <nav class="tabs" role="tablist" id="tabs"></nav><main id="view" class="sec"></main>`;
  document.getElementById('fab').hidden=false;
  if(K)initPlannerMap();
- bindPlanner();renderPlanner();
+ bindPlanner();renderPlanner();kstatus();
 }
 function touch(){T.updated=Date.now();saveTrips()}
 function renderTabs(){const n=T.days.length;
@@ -620,12 +625,33 @@ function kakaoSearch(q){if(!K||!q.trim())return;const S=kakao.maps.services;cons
 function kakaoCat(c){const S=kakao.maps.services,ps=new S.Places(),cb=(data,status)=>{LIVE=status===S.Status.OK?data.slice(0,12).map(toLive):[];liveRender('지도 주변 '+{meal:'음식점',cafe:'카페',place:'관광명소',movie:'영화관'}[c])};
  if(c==='movie')ps.keywordSearch('영화관',cb,{location:LOC(),radius:20000,sort:S.SortBy.DISTANCE});
  else ps.categorySearch({meal:'FD6',cafe:'CE7',place:'AT4'}[c],cb,{location:LOC(),radius:c==='place'?20000:5000,sort:S.SortBy.DISTANCE})}
+const SITE='https://furna7.github.io/jjuni-trip/';
+const KMSG={file:`PC에 내려받은 파일로 열어서 지도가 안 떠요. 카카오 지도는 등록된 사이트에서만 열립니다.<br><a href="${SITE}" style="color:var(--blue);font-weight:500">사이트에서 열기 →</a>`,loading:'카카오 지도를 불러오는 중이에요…',nokey:'카카오 키(config.js)를 읽지 못했어요.',fail:'카카오 지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'};
+function kstatus(){const ok=KSTATE==='ready';
+ const k=document.getElementById('kstat');if(k){k.hidden=ok;k.innerHTML=ok?'':`<span>${KMSG[KSTATE]}</span>${KSTATE==='loading'||KSTATE==='file'?'':'<button type="button" class="kretry">다시 시도</button>'}`}
+ const n=document.getElementById('pnote');if(n){n.hidden=ok||KSTATE==='loading';n.innerHTML=ok?'':`${KMSG[KSTATE]} 지금은 개략도로 보여요. ${KSTATE==='file'?'':'<button type="button" class="kretry">다시 시도</button>'}`}}
+function kready(){K=true;KSTATE='ready';kstatus();
+ if(document.getElementById('pbox')&&!kmap){initPlannerMap();lastKey='';drawKakao()}
+ if(document.getElementById('nbox')&&!nmap){initNewMap();renderNres()}
+ if(NPEND){const q=NPEND;NPEND='';newSearch(q)}}
+let ktimer=null;
 function loadKakao(){
- if(!KAKAO_KEY||KAKAO_KEY.includes('여기에'))return;
- const sc=document.createElement('script');sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(KAKAO_KEY)+'&libraries=services&autoload=false';
- sc.onload=()=>{try{kakao.maps.load(()=>{K=true;if(document.getElementById('pbox')){initPlannerMap();lastKey='';drawKakao()}if(document.getElementById('nbox'))initNewMap()})}catch(err){}};
- document.head.appendChild(sc);
+ if(location.protocol==='file:'){KSTATE='file';kstatus();return}
+ KSTATE='loading';kstatus();clearTimeout(ktimer);
+ /* config.js를 캐시 없이 다시 읽어 예전 키(빈 값)가 남는 문제를 막음 */
+ const cf=document.createElement('script');cf.src='config.js?t='+Date.now();
+ cf.onload=()=>{KAKAO_KEY=String(window.KAKAO_KEY||'').trim();
+  if(!KAKAO_KEY||KAKAO_KEY.includes('여기에')){KSTATE='nokey';kstatus();return}
+  if(window.kakao&&kakao.maps&&kakao.maps.services){kready();return}
+  const sc=document.createElement('script');sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(KAKAO_KEY)+'&libraries=services&autoload=false';
+  sc.onload=()=>{try{kakao.maps.load(kready)}catch(err){KSTATE='fail';kstatus()}};
+  sc.onerror=()=>{KSTATE='fail';kstatus()};
+  document.head.appendChild(sc);
+  ktimer=setTimeout(()=>{if(!K){KSTATE='fail';kstatus()}},12000)};
+ cf.onerror=()=>{KSTATE='nokey';kstatus()};
+ document.head.appendChild(cf);
 }
+document.addEventListener('click',e=>{if(e.target.closest('.kretry')){if(K)return kready();loadKakao()}});
 loadKakao();route();
 }
 </script>
