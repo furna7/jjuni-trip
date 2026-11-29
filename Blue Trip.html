@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>쭈니 여행 플랜</title>
+<title>Blue Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Organic Design — 자연에서 온 곡선과 흙빛, 부드럽고 생기 있게. 안전 안내는 분명하게
-   IDEA: 숲길 산책 노트 — 메인에서 '여행 만들기'와 '여행 계획'으로 나뉘는 플래너
+   IDEA: 숲길 산책 노트 — 메인에서 '추억 만들기'와 '여행 관리함'으로 나뉘는 플래너
    PICTURE: 천천히 모양이 바뀌는 blob 배지(돌다리·지도 핀), 곡선으로 끝나는 지도, 올리브·테라코타 핀
    COLOUR and TYPE: 크림 #FEFAE0, 숲 #283618, 올리브 #606C38, 캐러멜 #DDA15E, 테라코타 #BC6C25 / Gowun Dodum 제목 + Noto Sans KR 본문 medium
    LAYOUT: 직선 그리드 대신 곡선 모서리와 비대칭 blob, 부드러운 그라데이션 배경 */
@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .mbtn.s .ic{background:var(--forest2);color:var(--forest)}
 .mbtn .ic svg{width:28px;height:28px}
 .mbtn b{display:block;font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.02em}
+.en{font-family:"Noto Sans KR",sans-serif;font-size:.6em;font-weight:500;opacity:.75;letter-spacing:0;margin-left:4px}
 .mbtn small{display:block;font-size:14px;opacity:.85}
 .mbtn .tx{flex:1}
 .mbtn .chev{width:22px;height:22px;flex:none;opacity:.7}
@@ -89,7 +90,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .tact button.open{background:var(--blue);border-color:var(--blue);color:var(--onp)}
 .tact button.del.arm{background:#9B2C1A;border-color:#9B2C1A;color:#fff}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
-.newbtn{border:0;background:var(--blue2);color:var(--blue);font-weight:500;font-size:14px;border-radius:12px;min-height:40px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:4px;flex:none}
+.newbtn{text-decoration:none;border:0;background:var(--blue2);color:var(--blue);font-weight:500;font-size:14px;border-radius:12px;min-height:40px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:4px;flex:none}
 .newbtn svg{width:18px;height:18px}
 /* 여행 만들기 폼 */
 .form{display:grid;gap:14px}
@@ -120,6 +121,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .pinhit{cursor:pointer}
 .kstat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--sub);text-align:center;padding:20px;z-index:2}
 .kstat[hidden],.kon .kstat{display:none}
+.syncln{font-size:13px;color:var(--sub);margin:10px 0 0;min-height:20px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stay);margin-right:6px;vertical-align:1px}.dot.on{background:#606C38;box-shadow:0 0 0 3px light-dark(rgba(96,108,56,.2),rgba(181,196,135,.25))}
+.synccard{margin:8px 0 14px}.synccard .srow{display:flex;align-items:center}.synccard b{font-family:var(--serif);font-weight:400;font-size:19px}
+.codebox{font:500 22px/1 "Noto Sans KR",monospace;letter-spacing:.12em;text-align:center;background:var(--soft);border-radius:999px;padding:14px;color:var(--ink)}
+.joinf{display:flex;gap:8px;margin-top:10px}.joinf input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:999px;padding:10px 16px;min-height:46px;text-transform:uppercase;letter-spacing:.08em}
 .kretry{border:0;background:var(--blue);color:var(--onp);border-radius:999px;min-height:40px;padding:0 18px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .keynote{border-radius:24px !important;margin:8px 16px 0;font-size:13px;background:var(--coral2);color:var(--coral);padding:8px 12px;border-radius:10px}
 /* 검색 */
@@ -328,7 +334,7 @@ const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 function viewHome(){
  const last=[...TRIPS].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created))[0];
  app.innerHTML=`<section class="home">
-  <span class="brand">쭈니 여행 플랜</span>
+  <span class="brand">Blue Trip</span>
   <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE9C4"/><stop offset="1" stop-color="#F4D9A6"/></linearGradient></defs><rect width="120" height="120" fill="url(#og)"/>
    <circle cx="88" cy="30" r="12" fill="#DDA15E"/>
    <path d="M0 66 C20 44 40 70 62 52 S100 40 120 58 V120 H0Z" fill="#A3AE74"/>
@@ -336,44 +342,46 @@ function viewHome(){
    <path d="M0 92 C40 84 80 98 120 90 V120 H0Z" fill="#7FA7A0"/>
    <g fill="#B9A27A"><ellipse cx="20" cy="94" rx="8" ry="4"/><ellipse cx="40" cy="93" rx="8" ry="4"/><ellipse cx="60" cy="92" rx="8" ry="4"/><ellipse cx="80" cy="93" rx="8" ry="4"/><ellipse cx="100" cy="94" rx="8" ry="4"/></g>
    <path d="M60 66s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19Z" fill="#BC6C25"/><circle cx="60" cy="47" r="4" fill="#FEFAE0"/></svg></div>
-  <h2>함께 떠나는 여행,<br><em>쭈니 여행 플랜</em></h2>
+  <h2>푸른 하늘과 여행,<br><em>Blue Trip</em></h2>
   <p class="lead">지도에서 찾고, 일정에 담고, 일행과 나눠요</p>
+  <p class="syncln" id="syncln">${syncLine()}</p>
   <div class="menu">
-   <a class="mbtn p" href="#new"><span class="ic">${SV(I.create)}</span><span class="tx"><b>여행 만들기</b><small>지도에서 검색하며 새 일정 만들기</small></span><span class="chev">${SV(I.chev)}</span></a>
-   <a class="mbtn s" href="#trips"><span class="ic">${SV(I.plan)}</span><span class="tx"><b>여행 계획</b><small>저장한 여행 ${TRIPS.length}개 보기</small></span><span class="chev">${SV(I.chev)}</span></a>
+   <a class="mbtn p" href="#new"><span class="ic">${SV(I.create)}</span><span class="tx"><b>추억 만들기 <span class="en">Trip Plan</span></b><small>지도에서 검색하며 새 일정 만들기</small></span><span class="chev">${SV(I.chev)}</span></a>
+   <a class="mbtn s" href="#trips"><span class="ic">${SV(I.plan)}</span><span class="tx"><b>여행 관리함 <span class="en">Trip Box</span></b><small>저장한 여행 ${TRIPS.length}개 보기</small></span><span class="chev">${SV(I.chev)}</span></a>
   </div>
   ${last?`<div class="recent"><p>최근 여행</p><a class="card tcard" href="#t-${esc(last.id)}" style="text-decoration:none"><div class="top">${thumb('place','suitcase')}<div class="nm"><b>${esc(last.title)}</b><small>${dayLabel(last.days.length)} · ${placeCount(last)}곳${last.start?' · '+esc(last.start):''}</small></div><span class="chev" style="width:22px;color:var(--sub)">${SV(I.chev)}</span></div></a></div>`:''}
  </section>`;
 }
 const topbar=(title,back,right='')=>`<div class="topbar"><a class="ib" href="#${back}" aria-label="뒤로">${SV(I.back)}</a>${title}${right}<a class="ib" href="#home" aria-label="메인으로">${SV(I.home)}</a></div>`;
 
-/* ================= 여행 계획 목록 ================= */
+/* ================= 여행 관리함(Trip Box) ================= */
 function viewTrips(){
  const list=[...TRIPS].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created));
- app.innerHTML=topbar('<h1>여행 계획</h1>','home',`<a class="newbtn" href="#new">${SV(I.plus)}새 여행</a>`)+
- `<div class="sec">${list.length?list.map(t=>{const names=t.days.flat().map(i=>itemPlace_(t,i)).filter(n=>n).slice(0,4);
+ app.innerHTML=topbar('<h1>여행 관리함 <span class="en">Trip Box</span></h1>','home',`<a class="newbtn" href="#new">${SV(I.plus)}새 여행</a>`)+
+ `<div class="sec">${syncCard()}${list.length?list.map(t=>{const names=t.days.flat().map(i=>itemPlace_(t,i)).filter(n=>n).slice(0,4);
   return `<div class="card tcard"><div class="top" data-open="${esc(t.id)}">${thumb('place','suitcase')}<div class="nm"><b>${esc(t.title)}</b><small>${dayLabel(t.days.length)} · ${placeCount(t)}곳${t.start?' · 출발 '+esc(t.start):''}${t.people?' · '+esc(t.people):''}</small></div></div>
   ${names.length?`<div class="places">${names.map(esc).join(' → ')}${placeCount(t)>4?' …':''}</div>`:'<div class="places">아직 담은 장소가 없어요</div>'}
   <div class="tact"><button class="open" data-open="${esc(t.id)}">일정 보기</button><button class="del" data-del="${esc(t.id)}">삭제</button></div></div>`}).join(''):
-  `<div class="empty">저장한 여행이 없어요.<br><br><a class="btn" href="#new" style="text-decoration:none">${SV(I.create)}여행 만들기</a></div>`}
+  `<div class="empty">저장한 여행이 없어요.<br><br><a class="btn" href="#new" style="text-decoration:none">${SV(I.create)}추억 만들기</a></div>`}
   ${tripById('jincheon')?'':`<p style="text-align:center"><button class="lnk" id="restore">진천 광혜원 추천 일정 다시 불러오기</button></p>`}
-  <p class="note">여행 계획은 이 기기(브라우저)에 저장됩니다.</p></div>`;
+  <p class="note">${SYNC.on?`공유 코드 <b>${esc(SYNC.code)}</b>로 연결된 기기·일행과 함께 저장됩니다.`:"지금은 이 기기(브라우저)에만 저장됩니다. 위에서 공유 코드를 연결하면 다른 기기와 함께 써요."}</p></div>`;
  app.onclick=e=>{
   const o=e.target.closest('[data-open]');if(o){go('t-'+o.dataset.open);return}
   const d=e.target.closest('[data-del]');
   if(d){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='한 번 더 누르면 삭제';setTimeout(()=>{if(d.isConnected){d.classList.remove('arm');d.textContent='삭제'}},3000);return}
-   const t=tripById(d.dataset.del);TRIPS=TRIPS.filter(x=>x!==t);saveTrips();toast(`'${t.title}' 삭제`);viewTrips();return}
-  if(e.target.id==='restore'){TRIPS.push(presetTrip());saveTrips();viewTrips();toast('진천 광혜원 일정을 불러왔어요')}
+   const t=tripById(d.dataset.del);TRIPS=TRIPS.filter(x=>x!==t);saveTrips();syncRemove(t.id);toast(`'${t.title}' 삭제`);viewTrips();return}
+  if(syncClick(e))return;
+  if(e.target.id==='restore'){const pt=presetTrip();pt.updated=Date.now();TRIPS.push(pt);saveTrips();syncPush(pt);viewTrips();toast('진천 광혜원 일정을 불러왔어요')}
  };
 }
 function itemPlace_(t,i){const keep=T;T=t;const p=itemPlace(i);T=keep;return (i.base||i.k==="stay"||i.name==="귀가")?null:p.name}
 
-/* ================= 여행 만들기 ================= */
+/* ================= 추억 만들기(Trip Plan) ================= */
 let NOV=[],NPEND='';
 function viewNew(){
  NEWBASE=null;NLIVE=[];NOV=[];nmark=null;
  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
- app.innerHTML=topbar('<h1>여행 만들기</h1>','home')+`<div class="sec"><form class="form" id="nf">
+ app.innerHTML=topbar('<h1>추억 만들기 <span class="en">Trip Plan</span></h1>','home')+`<div class="sec"><form class="form" id="nf">
   <div class="field"><label for="nt">① 여행 이름</label><input id="nt" required maxlength="40" placeholder="예: 제주 가족여행"></div>
   <div class="two"><div class="field"><label for="ns">출발일</label><input id="ns" type="date" value="${today}"></div>
   <div class="field"><label for="nd">기간</label><select id="nd">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===2?' selected':''}>${dayLabel(n)}</option>`).join('')}</select></div></div>
@@ -401,7 +409,7 @@ function viewNew(){
   const base=NEWBASE?{name:NEWBASE.name,lat:NEWBASE.lat,lng:NEWBASE.lng,addr:NEWBASE.addr||NEWBASE.name,area:NEWBASE.area||'',tel:NEWBASE.tel||''}:null;
   const days=Array.from({length:n},(_,i)=>!base?[]:n===1?[{base:true,t:"10:00",note:"출발"}]:i===0?[{base:true,t:"11:00",note:"도착, 짐 맡기기"}]:[{base:true,t:"09:30",note:"출발"}]);
   TRIPS.push({id,title,start:document.getElementById('ns').value,people:document.getElementById('np').value.trim(),base,days,checks:{},cost:{},created:Date.now()});
-  saveTrips();toast('여행을 만들었어요. 지도에서 장소를 찾아 담아 보세요');go('t-'+id)};
+  saveTrips();syncPush(tripById(id));toast('여행을 만들었어요. 지도에서 장소를 찾아 담아 보세요');go('t-'+id)};
 }
 function newSearch(q){
  if(!K){NPEND=q;const el=document.getElementById('nres');
@@ -450,7 +458,7 @@ function viewPlanner(){
  if(K)initPlannerMap();
  bindPlanner();renderPlanner();kstatus();
 }
-function touch(){T.updated=Date.now();saveTrips()}
+function touch(){T.updated=Date.now();saveTrips();syncPush(T)}
 function renderTabs(){const n=T.days.length;
  document.getElementById('tabs').innerHTML=T.days.map((d,i)=>`<button class="tab" role="tab" data-t="${i}" aria-selected="${st.tab===i}">Day ${i+1}</button>`).join('')+
  (n<10?`<button class="tab add" data-addday="1">+ 하루</button>`:'')+`<button class="tab" role="tab" data-t="safe" aria-selected="${st.tab==='safe'}">준비·안전</button><button class="tab" role="tab" data-t="cost" aria-selected="${st.tab==='cost'}">경비 정산</button>`}
@@ -524,7 +532,7 @@ const commit=()=>{touch();renderPlanner()};
 function nextTime(d){const L=T.days[d]||[];if(!L.length)return"10:00";const last=L[L.length-1].t.split(':').map(Number);const h=Math.min(last[0]+1,22);return String(h).padStart(2,'0')+":"+String(last[1]).padStart(2,'0')}
 function addToDay(d,item){T.days[d].push(Object.assign(item,{t:nextTime(d)}));sortDay(d);st.tab=d;commit();toast(`${itemPlace(item).name} → Day ${d+1} (시간은 바꿀 수 있어요)`)}
 function shareText(){const f=(L)=>L.map((i,n)=>{const p=itemPlace(i);return `${n+1}. ${i.t} ${p.name}${i.note?' ('+i.note+')':''}${p.tel?' ☎'+p.tel:''}`}).join('\n');
- return `[쭈니 여행 플랜] ${T.title}${T.people?' ('+T.people+')':''}\n`+T.days.map((L,d)=>`\n■ Day ${d+1}${T.start?' '+dateOf(d):''}\n${f(L)||'(일정 없음)'}`).join('\n')+`\n\n※ 술 마신 뒤엔 운전 금지, 지정 운전자 정하기\n${location.href.split('#')[0]}`}
+ return `[Blue Trip] ${T.title}${T.people?' ('+T.people+')':''}\n`+T.days.map((L,d)=>`\n■ Day ${d+1}${T.start?' '+dateOf(d):''}\n${f(L)||'(일정 없음)'}`).join('\n')+`\n\n※ 술 마신 뒤엔 운전 금지, 지정 운전자 정하기\n${location.href.split('#')[0]}`}
 
 function bindPlanner(){
  document.getElementById('ttl').onchange=e=>{T.title=e.target.value.trim()||T.title;touch();toast('여행 이름을 바꿨어요')};
@@ -640,7 +648,7 @@ function loadKakao(){
  KSTATE='loading';kstatus();clearTimeout(ktimer);
  /* config.js를 캐시 없이 다시 읽어 예전 키(빈 값)가 남는 문제를 막음 */
  const cf=document.createElement('script');cf.src='config.js?t='+Date.now();
- cf.onload=()=>{KAKAO_KEY=String(window.KAKAO_KEY||'').trim();
+ cf.onload=()=>{KAKAO_KEY=String(window.KAKAO_KEY||'').trim();initSync();
   if(!KAKAO_KEY||KAKAO_KEY.includes('여기에')){KSTATE='nokey';kstatus();return}
   if(window.kakao&&kakao.maps&&kakao.maps.services){kready();return}
   const sc=document.createElement('script');sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(KAKAO_KEY)+'&libraries=services&autoload=false';
@@ -652,6 +660,88 @@ function loadKakao(){
  document.head.appendChild(cf);
 }
 document.addEventListener('click',e=>{if(e.target.closest('.kretry')){if(K)return kready();loadKakao()}});
+
+/* ================= 함께 쓰기(Firebase Firestore 동기화) =================
+   저장 위치: groups/{공유코드}/trips/{여행id}  →  {title, updated, data(JSON 문자열)}
+   같은 공유 코드를 넣은 기기·일행끼리 여행이 실시간으로 맞춰집니다. */
+const SYNC={on:false,code:load("jt_group",""),state:"off",db:null,fs:null,unsub:null,err:""};
+const syncLine=()=>SYNC.on?`<span class="dot on"></span>함께 쓰는 중 · 코드 ${esc(SYNC.code)}`:SYNC.code&&SYNC.state==='connecting'?`<span class="dot"></span>연결 중…`:SYNC.state==='nocfg'?'':`<span class="dot"></span>이 기기에만 저장 중`;
+function syncPaint(){const l=document.getElementById('syncln');if(l)l.innerHTML=syncLine();if(location.hash==='#trips')viewTrips()}
+function syncCard(){
+ if(SYNC.state==='nocfg')return `<div class="card synccard"><b>함께 쓰기 준비 전</b><p class="note" style="margin:6px 0 0">config.js에 Firebase 설정을 넣으면 PC·휴대폰·일행과 여행을 함께 쓸 수 있어요.</p></div>`;
+ if(SYNC.on)return `<div class="card synccard"><div class="srow"><span class="dot on"></span><b>함께 쓰는 중</b></div>
+  <p class="note" style="margin:6px 0 10px">다른 기기나 일행은 [코드로 연결]에 아래 코드를 넣으면 같은 여행을 봅니다.</p>
+  <div class="codebox">${esc(SYNC.code)}</div>
+  <div class="tact"><button data-sync="copy" class="open">코드 복사</button><button data-sync="leave">연결 끊기</button></div></div>`;
+ return `<div class="card synccard"><div class="srow"><span class="dot"></span><b>PC·휴대폰·일행과 함께 쓰기</b></div>
+  <p class="note" style="margin:6px 0 10px">처음이면 [새 공유 코드]를, 다른 기기에서 만든 코드가 있으면 [코드로 연결]을 누르세요.</p>
+  ${SYNC.err?`<p class="note" style="color:var(--coral)">${esc(SYNC.err)}</p>`:''}
+  <div class="tact"><button data-sync="new" class="open">새 공유 코드</button><button data-sync="join">코드로 연결</button></div>
+  <form class="joinf" id="joinf" hidden><input id="joinq" placeholder="예: ABCD-EFGH-JKLM" maxlength="14" autocomplete="off" autocapitalize="characters"><button type="submit" class="kretry">연결</button></form></div>`;
+}
+function newCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(12);crypto.getRandomValues(r);const c=[...r].map(x=>A[x%A.length]).join('');return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8)}
+const normCode=v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===12?c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8):''};
+function syncClick(e){
+ const b=e.target.closest('[data-sync]');
+ if(b){const a=b.dataset.sync;
+  if(a==='new'){connect(newCode(),true);return true}
+  if(a==='join'){const f=document.getElementById('joinf');f.hidden=false;document.getElementById('joinq').focus();
+   f.onsubmit=ev=>{ev.preventDefault();const c=normCode(document.getElementById('joinq').value);if(!c){toast('코드 12자리를 확인해 주세요');return}connect(c,false)};return true}
+  if(a==='copy'){navigator.clipboard.writeText(SYNC.code).then(()=>toast('공유 코드를 복사했어요'),()=>toast('코드를 길게 눌러 복사하세요'));return true}
+  if(a==='leave'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='한 번 더 누르면 끊기';return true}
+   disconnect();toast('연결을 끊었어요. 여행은 이 기기에 남아 있어요');viewTrips();return true}}
+ return false}
+async function initSync(){
+ const cfg=window.FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey||!cfg.projectId||String(cfg.apiKey).includes('여기에')){SYNC.state='nocfg';syncPaint();return}
+ try{
+  const V='10.12.2';
+  const appM=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app=appM.initializeApp(cfg);SYNC.db=fs.getFirestore(app);SYNC.fs=fs;SYNC.state='ready';
+  if(SYNC.code)connect(SYNC.code,false,true);else syncPaint();
+ }catch(err){SYNC.state='fail';SYNC.err='Firebase에 연결하지 못했어요. 인터넷과 config.js 설정을 확인해 주세요.';syncPaint()}
+}
+function connect(code,isNew,silent){
+ if(!SYNC.db){toast('Firebase 준비 중이에요. 잠시 후 다시 눌러 주세요');return}
+ const {collection,onSnapshot}=SYNC.fs;
+ if(SYNC.unsub)SYNC.unsub();
+ SYNC.code=code;save("jt_group",code);SYNC.state='connecting';SYNC.err='';syncPaint();
+ let first=true;
+ SYNC.unsub=onSnapshot(collection(SYNC.db,'groups',code,'trips'),snap=>{
+  const remote={};snap.forEach(d=>{const v=d.data();try{const t=JSON.parse(v.data);t.updated=v.updated||t.updated||0;remote[d.id]=t}catch(e){}});
+  if(first){first=false;
+   if(!isNew&&!silent&&!snap.size){SYNC.unsub();SYNC.unsub=null;SYNC.code='';save("jt_group","");SYNC.state='ready';SYNC.err='이 코드로 저장된 여행이 없어요. 코드를 다시 확인해 주세요.';syncPaint();return}
+   /* 처음 연결: 이 기기에만 있는 여행과 더 최신인 여행은 올림 */
+   TRIPS.forEach(t=>{const r=remote[t.id];if(!r||(t.updated||t.created||0)>(r.updated||0))syncPush(t,true)});
+   SYNC.on=true;SYNC.state='on';if(!silent)toast(isNew?'공유 코드를 만들었어요. 다른 기기에서 이 코드로 연결하세요':'연결했어요. 여행을 함께 씁니다')}
+  /* 받은 내용 반영: 더 최신이면 바꾸고, 원격에서 지워진 것은 지움 */
+  let changed=false;
+  Object.values(remote).forEach(r=>{const l=tripById(r.id);
+   if(!l){TRIPS.push(r);changed=true}
+   else if((r.updated||0)>(l.updated||l.created||0)){Object.keys(l).forEach(k=>delete l[k]);Object.assign(l,r);changed=true}});
+  if(!snap.metadata.hasPendingWrites){const before=TRIPS.length;TRIPS=TRIPS.filter(t=>remote[t.id]||PENDING.has(t.id));if(TRIPS.length!==before)changed=true}
+  save("jt_trips",TRIPS);
+  if(changed)refreshView();else syncPaint();
+ },err=>{SYNC.on=false;SYNC.state='fail';SYNC.err=err&&err.code==='permission-denied'?'저장 권한이 없어요. Firestore 보안 규칙을 확인해 주세요.':'연결이 끊겼어요. 인터넷을 확인해 주세요.';syncPaint()});
+}
+function disconnect(){if(SYNC.unsub)SYNC.unsub();SYNC.unsub=null;SYNC.on=false;SYNC.code='';SYNC.state=SYNC.db?'ready':'nocfg';save("jt_group","")}
+const PENDING=new Set();
+function syncPush(t,force){
+ if(!t||!SYNC.db||!(SYNC.on||force)||!SYNC.code)return;
+ const {doc,setDoc}=SYNC.fs;PENDING.add(t.id);
+ const body={title:String(t.title||'').slice(0,80),updated:t.updated||t.created||Date.now(),data:JSON.stringify(t)};
+ setDoc(doc(SYNC.db,'groups',SYNC.code,'trips',t.id),body).then(()=>PENDING.delete(t.id),err=>{PENDING.delete(t.id);toast(err&&err.code==='permission-denied'?'저장 권한이 없어요 (보안 규칙 확인)':'저장하지 못했어요. 인터넷을 확인해 주세요')});
+}
+function syncRemove(id){if(!SYNC.db||!SYNC.on)return;const {doc,deleteDoc}=SYNC.fs;deleteDoc(doc(SYNC.db,'groups',SYNC.code,'trips',id)).catch(()=>toast('삭제를 반영하지 못했어요'))}
+function refreshView(){
+ const h=location.hash.replace('#','');
+ if(h.startsWith('t-')){const t=tripById(h.slice(2));if(!t){toast('다른 기기에서 이 여행이 삭제됐어요');go('trips');return}
+  T=t;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#view, .topbar')&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))return;
+  const ttl=document.getElementById('ttl');if(ttl)ttl.value=T.title;if(typeof st.tab==='number'&&st.tab>=T.days.length)st.tab=0;renderPlanner();return}
+ if(h==='trips')return viewTrips();
+ if(h===''||h==='home')return viewHome();
+}
 loadKakao();route();
 }
 </script>
