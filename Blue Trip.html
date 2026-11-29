@@ -5,64 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blue Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: Organic Design — 자연에서 온 곡선과 흙빛, 부드럽고 생기 있게. 안전 안내는 분명하게
-   IDEA: 숲길 산책 노트 — 메인에서 '추억 만들기'와 '여행 관리함'으로 나뉘는 플래너
-   PICTURE: 천천히 모양이 바뀌는 blob 배지(돌다리·지도 핀), 곡선으로 끝나는 지도, 올리브·테라코타 핀
-   COLOUR and TYPE: 크림 #FEFAE0, 숲 #283618, 올리브 #606C38, 캐러멜 #DDA15E, 테라코타 #BC6C25 / Gowun Dodum 제목 + Noto Sans KR 본문 medium
-   LAYOUT: 직선 그리드 대신 곡선 모서리와 비대칭 blob, 부드러운 그라데이션 배경 */
+/* VOICE: 푸른 하늘과 여행 — 맑고 시원하게, 군더더기 없이. 안전 안내는 분명하게
+   PICTURE: 메인 상단은 지금 시각의 하늘색(새벽·낮·노을·밤) + 한 번만 그려지는 점선 비행경로
+   COLOUR: 종이 #F4F7FB, 잉크 #132A45, 하늘 #2F6FC4, 아지랑이 #DCE8F6, 해 #A35F0B(식사), 슬레이트 #5D6D80(숙소)
+   TYPE: Hahmlet 제목 / IBM Plex Sans KR 본문
+   LAYOUT: 왼쪽 정렬, 카드는 그림자 대신 얇은 선, 반경은 위계별(카드 20 · 버튼 14 · 칩 999) */
 :root{color-scheme:light dark;
---bg:light-dark(#FEFAE0,#1E2614);--card:light-dark(#FFFDF4,#283618);--soft:light-dark(#F4EFCF,#33422A);
---ink:light-dark(#283618,#FEFAE0);--sub:light-dark(#5A6146,#DDE3C0);--line:light-dark(#E9E2BA,#46553A);
---blue:light-dark(#606C38,#B5C487);--onp:light-dark(#FFFFFF,#1E2614);--blue2:light-dark(#EEF0D6,#3A4A2E);
---coral:light-dark(#A35A1E,#E8B57A);--coral2:light-dark(#FBEBD4,#4A3A22);--forest:light-dark(#4D5A26,#C9D69A);--forest2:light-dark(#EEF0D6,#3A4A2E);
---stay:#8A7F5A;--map:light-dark(#EFEACB,#2A3520);--road:light-dark(#DDA15E,#7A6A45);--naver:light-dark(#606C38,#B5C487);
---serif:"Gowun Dodum","Noto Sans KR",sans-serif;--ease:cubic-bezier(.34,1.56,.64,1);
---blob1:42% 58% 63% 37% / 41% 44% 56% 59%;--blob2:58% 42% 38% 62% / 55% 61% 39% 45%}
+--bg:light-dark(#F4F7FB,#0F1E31);--card:light-dark(#FFFFFF,#162A42);--soft:light-dark(#EAF0F7,#1E3654);
+--ink:light-dark(#132A45,#EAF1FA);--sub:light-dark(#53657C,#A9BBD1);--line:light-dark(#D6E0EB,#2A4566);
+--blue:light-dark(#2F6FC4,#8DB8EE);--onp:light-dark(#FFFFFF,#0F1E31);--blue2:light-dark(#DCE8F6,#1F3C60);
+--coral:light-dark(#A35F0B,#F0B868);--coral2:light-dark(#FBEEDA,#3B2E1C);--forest:light-dark(#22579C,#A9CBF3);--forest2:light-dark(#DCE8F6,#1F3C60);
+--stay:#5D6D80;--map:light-dark(#E6EEF7,#16283E);--road:light-dark(#9DB3CC,#3C5878);--naver:light-dark(#2F6FC4,#8DB8EE);
+--serif:"Hahmlet","IBM Plex Sans KR",serif;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(60% 40% at 100% 0%,light-dark(rgba(221,161,94,.18),rgba(221,161,94,.08)),transparent 70%),radial-gradient(50% 35% at 0% 100%,light-dark(rgba(96,108,56,.14),rgba(96,108,56,.12)),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 18px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-button,input,select{font-family:"Noto Sans KR",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font-family:"IBM Plex Sans KR",sans-serif}
 a{color:inherit}
 .app{max-width:480px;margin:0 auto;padding-bottom:110px;min-height:100vh}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #A27B5C;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A33A;outline-offset:2px}
 /* 상단바 */
 .topbar{display:flex;align-items:center;gap:6px;padding:10px 10px 6px;position:sticky;top:0;background:var(--bg);z-index:6}
 .ib{border:0;background:transparent;color:var(--ink);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
 .ib:hover{background:var(--soft)}
 .ib svg{width:24px;height:24px}
-.topbar h1{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;margin:0;flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar h1{font-family:var(--serif);font-size:21px;letter-spacing:-.02em;margin:0;flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl{flex:1;font:400 22px var(--serif);border:1px solid transparent;background:transparent;color:var(--ink);border-radius:10px;padding:6px 8px;min-height:44px}
 .ttl:hover,.ttl:focus{border-color:var(--line);background:var(--soft);outline:none}
 /* 메인 */
-.home{padding:56px 24px 24px;text-align:center}
-.brand{font-family:var(--serif);color:var(--blue);font-size:17px;letter-spacing:-.01em;background:var(--blue2);padding:6px 16px;border-radius:999px;display:inline-block}
-.badge{width:170px;height:170px;border-radius:var(--blob1);margin:26px auto 30px;overflow:hidden;animation:morph 9s ease-in-out infinite alternate}
-@keyframes morph{0%{border-radius:var(--blob1)}100%{border-radius:var(--blob2)}}
-.home h2{font-family:var(--serif);font-size:clamp(38px,11vw,60px);line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:400 !important;font-weight:500;text-wrap:balance}
-.home h2 em{font-style:normal;color:var(--blue);font-weight:500}
-.lead{color:var(--sub);margin:12px 0 0;font-size:15px}
-.menu{display:grid;gap:14px;margin:40px 0 0;text-align:left}
-.mbtn{display:flex;align-items:center;gap:16px;width:100%;border:0;border-radius:40px 64px 44px 70px;padding:22px 24px;cursor:pointer;text-align:left;text-decoration:none;min-height:88px;box-shadow:0 8px 22px rgba(40,54,24,.04)}
-.mbtn.p{background:var(--blue);color:var(--onp)}
-.mbtn.s{background:var(--card);color:var(--ink);border:0}
-.mbtn .ic{width:56px;height:56px;border-radius:var(--blob1);display:grid;place-items:center;flex:none}
-.mbtn.p .ic{background:rgba(245,240,232,.16)}
-.mbtn.s .ic{background:var(--forest2);color:var(--forest)}
-.mbtn .ic svg{width:28px;height:28px}
-.mbtn b{display:block;font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.02em}
-.en{font-family:"Noto Sans KR",sans-serif;font-size:.6em;font-weight:500;opacity:.75;letter-spacing:0;margin-left:4px}
+.home{padding:0 0 24px}
+.sky{position:relative;height:330px;padding:28px 24px 0;color:#fff;overflow:hidden;border-radius:0 0 28px 28px;background:linear-gradient(180deg,var(--s1),var(--s2) 70%,var(--s3))}
+.sky[data-t=dawn]{--s1:#1E3A6E;--s2:#7E8FC4;--s3:#F2C6A8}
+.sky[data-t=day]{--s1:#1F5FB8;--s2:#5C9BE3;--s3:#BFDDF8}
+.sky[data-t=dusk]{--s1:#26346B;--s2:#B46A7E;--s3:#F2A766}
+.sky[data-t=night]{--s1:#07142B;--s2:#14305A;--s3:#2C4F80}
+.brand{font:600 15px "IBM Plex Sans KR",sans-serif;letter-spacing:.02em;opacity:.9}
+.sky h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,12vw,58px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance;max-width:9em}
+.sky .when{font-size:14px;opacity:.85;margin:12px 0 0}
+.route{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.route path.fly{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+.route .draw{stroke-dasharray:640;stroke-dashoffset:640;stroke:transparent}
+.route .mask{animation:reveal 2.4s var(--ease) .3s forwards}
+@keyframes reveal{to{stroke-dashoffset:0}}
+.route .plane{offset-path:path("M24 120 C120 40 260 30 360 70");offset-distance:0%;animation:fly 2.4s var(--ease) .3s forwards}
+@keyframes fly{to{offset-distance:100%}}
+.hbody{padding:0 20px}
+.lead{color:var(--sub);margin:20px 4px 0;font-size:15px}
+.menu{display:grid;gap:10px;margin:16px 0 0}
+.mbtn{display:flex;align-items:center;gap:16px;width:100%;border-radius:20px;padding:20px;cursor:pointer;text-align:left;text-decoration:none;min-height:88px;border:1px solid var(--line)}
+.mbtn.p{background:var(--blue);color:var(--onp);border-color:var(--blue)}
+.mbtn.s{background:var(--card);color:var(--ink)}
+.mbtn .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.mbtn.p .ic{background:rgba(255,255,255,.16)}
+.mbtn.s .ic{background:var(--blue2);color:var(--blue)}
+.mbtn .ic svg{width:26px;height:26px}
+.mbtn b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.025em}
+.en{font-family:"IBM Plex Sans KR",sans-serif;font-size:.6em;font-weight:500;opacity:.75;letter-spacing:0;margin-left:4px}
 .mbtn small{display:block;font-size:14px;opacity:.85}
 .mbtn .tx{flex:1}
 .mbtn .chev{width:22px;height:22px;flex:none;opacity:.7}
-.recent{margin-top:22px;text-align:left}
-.recent p{font-size:13px;color:var(--sub);margin:0 4px 6px}
+.recent{margin-top:24px}
+.recent p{font-size:14px;color:var(--sub);margin:0 4px 6px}
 /* 공통 카드 */
 .sec{padding:6px 16px}
-.card{background:var(--card);border:0;border-radius:28px 34px 30px 26px;padding:18px;box-shadow:0 4px 16px rgba(40,54,24,.03)}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line)}
 .top{display:flex;gap:12px;align-items:center}
-.thumb{width:54px;height:54px;border-radius:var(--blob2);flex:none;display:grid;place-items:center}
+.thumb{width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center}
 .thumb svg{width:26px;height:26px}
 .nm{flex:1}
 .nm b{display:block;font-size:17px;line-height:1.4;font-weight:500}
@@ -74,7 +84,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .tag.w{background:var(--coral2);color:var(--coral);font-weight:500}
 .tag.s{background:var(--forest2);color:var(--forest);font-weight:500}
 .tag.n{background:var(--forest2);color:var(--forest);font-weight:500}
-.grp{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;font-weight:500;margin:22px 4px 8px}
+.grp{font-family:var(--serif);font-size:21px;letter-spacing:-.02em;font-weight:600;margin:22px 4px 8px}
 .grp small{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
 .note{font-size:13px;color:var(--sub);margin:8px 4px}
 .btn{border:0;background:var(--blue);color:var(--onp);font-weight:500;font-size:17px;border-radius:999px;min-height:52px;padding:0 18px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -88,45 +98,45 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .tact{display:flex;gap:8px;margin-top:12px}
 .tact button{flex:1;min-height:46px;border-radius:999px;font-weight:500;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tact button.open{background:var(--blue);border-color:var(--blue);color:var(--onp)}
-.tact button.del.arm{background:#9B2C1A;border-color:#9B2C1A;color:#fff}
+.tact button.del.arm{background:#B42318;border-color:#B42318;color:#fff}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
 .newbtn{text-decoration:none;border:0;background:var(--blue2);color:var(--blue);font-weight:500;font-size:14px;border-radius:12px;min-height:40px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:4px;flex:none}
 .newbtn svg{width:18px;height:18px}
 /* 여행 만들기 폼 */
 .form{display:grid;gap:14px}
 .field label{display:block;font-size:14px;font-weight:500;margin:0 0 6px 2px}
-.field input,.field select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:22px;padding:11px 16px;min-height:50px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:14px;padding:11px 16px;min-height:50px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.picked{display:flex;align-items:center;gap:10px;background:var(--blue2);border-radius:28px 40px 30px 36px;padding:10px 12px;font-size:14px}
+.picked{display:flex;align-items:center;gap:10px;background:var(--blue2);border-radius:16px;padding:10px 12px;font-size:14px}
 .picked b{color:var(--blue)}
 .picked>svg{width:26px;height:26px;flex:none;color:var(--blue)}
 .fab[hidden]{display:none}
 .picked button{margin-left:auto;border:0;background:transparent;color:var(--sub);cursor:pointer;min-height:36px;text-decoration:underline}
 /* 지도 */
-.mapbox{position:relative;height:300px;background:var(--map);overflow:hidden;margin:0 10px;border-radius:36px 48px 64px 40px / 36px 40px 70px 56px}
+.mapbox{position:relative;height:300px;background:var(--map);overflow:hidden;margin:0 10px;border-radius:20px}
 .mapbox.sm{height:200px}
 .mapbox svg.fb{position:absolute;inset:0;width:100%;height:100%}
 .kmap{position:absolute;inset:0;display:none}.kon .kmap{display:block}.kon svg.fb{display:none}
 .mapbtns{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:3}
-.mb{font-size:13px;font-weight:500;color:var(--ink);background:var(--card);padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(40,54,24,.1)}
+.mb{font-size:13px;font-weight:500;color:var(--ink);background:var(--card);padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;border:1px solid var(--line)}
 .mb.k{background:var(--card);color:var(--ink)}
 .maplabel{position:absolute;left:24px;bottom:14px;border-radius:999px !important;padding:3px 12px !important;font-size:12px;color:var(--sub);background:var(--card);padding:2px 8px;border-radius:6px;z-index:3}
-.mt{position:absolute;left:14px;top:12px;display:none;background:var(--card);border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(40,54,24,.12);z-index:3}
+.mt{position:absolute;left:14px;top:12px;display:none;background:var(--card);border-radius:999px;overflow:hidden;border:1px solid var(--line);z-index:3}
 .kon .mt,.dmap .mt{display:flex}
 .mt button{border:0;background:transparent;padding:0 14px;min-height:38px;font-weight:500;font-size:13px;color:var(--sub);cursor:pointer}
 .mt button.on{background:var(--blue);color:var(--onp)}
-.kpin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:500 14px "Noto Sans KR",sans-serif;border:3px solid #fff;box-shadow:0 2px 6px rgba(40,54,24,.25);cursor:pointer}
-.kpin.sel{width:40px;height:40px;border-color:#DDA15E;font-size:16px}
+.kpin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:500 14px "IBM Plex Sans KR",sans-serif;border:3px solid #fff;box-shadow:0 1px 4px rgba(19,42,69,.3);cursor:pointer}
+.kpin.sel{width:40px;height:40px;border-color:#E0A33A;font-size:16px}
 .kpin.dim{opacity:.75;width:24px;height:24px;font-size:12px;border-width:2px}
 .pinhit{cursor:pointer}
 .kstat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--sub);text-align:center;padding:20px;z-index:2}
 .kstat[hidden],.kon .kstat{display:none}
 .syncln{font-size:13px;color:var(--sub);margin:10px 0 0;min-height:20px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stay);margin-right:6px;vertical-align:1px}.dot.on{background:#606C38;box-shadow:0 0 0 3px light-dark(rgba(96,108,56,.2),rgba(181,196,135,.25))}
-.synccard{margin:8px 0 14px}.synccard .srow{display:flex;align-items:center}.synccard b{font-family:var(--serif);font-weight:400;font-size:19px}
-.codebox{font:500 22px/1 "Noto Sans KR",monospace;letter-spacing:.12em;text-align:center;background:var(--soft);border-radius:999px;padding:14px;color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stay);margin-right:6px;vertical-align:1px}.dot.on{background:#2E9E6A;box-shadow:0 0 0 3px rgba(46,158,106,.2)}
+.synccard{margin:8px 0 14px}.synccard .srow{display:flex;align-items:center}.synccard b{font-family:var(--serif);font-weight:600;font-size:19px}
+.codebox{font:500 22px/1 "IBM Plex Sans KR",monospace;letter-spacing:.12em;text-align:center;background:var(--soft);border-radius:999px;padding:14px;color:var(--ink)}
 .joinf{display:flex;gap:8px;margin-top:10px}.joinf[hidden]{display:none}.joinf input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:999px;padding:10px 16px;min-height:46px;text-transform:uppercase;letter-spacing:.08em}
-.kretry{border:0;background:var(--blue);color:var(--onp);border-radius:999px;min-height:40px;padding:0 18px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.kretry{border:0;background:var(--blue);color:var(--onp);border-radius:999px;min-height:40px;padding:0 18px;font:500 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .keynote{border-radius:24px !important;margin:8px 16px 0;font-size:13px;background:var(--coral2);color:var(--coral);padding:8px 12px;border-radius:10px}
 /* 검색 */
 .search{padding:14px 16px 4px}
@@ -140,7 +150,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .res{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
 .res .nm b{font-size:15px}.res .nm small{display:block}
 .dbtn{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:120px}
-.dbtn button{border:0;background:var(--blue2);color:var(--forest);font-weight:500;font-size:14px;border-radius:var(--blob1);min-height:40px;padding:0 10px;cursor:pointer}
+.dbtn button{border:0;background:var(--blue2);color:var(--forest);font-weight:500;font-size:14px;border-radius:12px;min-height:40px;padding:0 10px;cursor:pointer}
 .ext{font-size:14px;color:var(--sub);padding:12px 2px;line-height:1.7}
 .ext a{color:var(--naver);font-weight:500}.ext a.k{color:var(--coral)}
 /* 탭 */
@@ -150,13 +160,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .tab.add{border-style:dashed;color:var(--blue)}
 /* 타임라인 */
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px 4px;gap:8px}
-.dayhead h2{font-family:var(--serif);font-size:30px;letter-spacing:-.03em;margin:0}
+.dayhead h2{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.03em;margin:0}
 .dayhead span{color:var(--sub);font-size:13px}
 .tl{position:relative;padding-left:44px}
 .tl::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:var(--line)}
 .item{position:relative;margin:14px 0}
 .num{position:absolute;left:-44px;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;font-size:15px;background:var(--blue);box-shadow:0 0 0 4px var(--bg);cursor:pointer}
-.num{background:#606C38}.num.meal{background:#BC6C25}.num.stay{background:var(--stay)}.num.custom{background:#9C948A}
+.num{background:#2F6FC4}.num.meal{background:#A35F0B}.num.stay{background:var(--stay)}.num.custom{background:#7D8A99}
 .trow{display:flex;align-items:center;gap:8px;margin:0 0 6px 2px}
 .trow input[type=time]{border:1px solid var(--line);background:var(--card);color:var(--forest);border-radius:999px !important;padding:4px 12px !important;font-weight:500;font-size:16px;border-radius:10px;padding:4px 8px;min-height:40px}
 .item.meal .trow input{color:var(--coral)}
@@ -166,7 +176,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .ctl button:hover{background:var(--soft)}
 .ctl svg{width:18px;height:18px}
 .addcustom{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px;margin-top:12px}
-.addcustom input{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:22px;padding:10px;min-height:44px}
+.addcustom input{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:14px;padding:10px;min-height:44px}
 .addcustom button{grid-column:1/-1;border:1px dashed var(--blue);background:transparent;color:var(--blue);font-weight:500;font-size:15px;border-radius:999px;min-height:48px;cursor:pointer}
 .lnk{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;cursor:pointer;min-height:40px}
 /* 체크리스트·경비 */
@@ -183,14 +193,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .sum small{display:block;color:var(--sub);font-size:13px}
 .sum b{font-size:clamp(15px,4.4vw,20px);color:var(--blue);white-space:nowrap}
 /* 하단 버튼·시트 */
-.fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);border:0;background:var(--blue);color:var(--onp);font-weight:500;font-size:17px;padding:0 26px;min-height:56px;border-radius:99px;box-shadow:0 10px 26px rgba(118,84,59,.18);cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap;z-index:9}
+.fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);border:0;background:var(--blue);color:var(--onp);font-weight:500;font-size:17px;padding:0 26px;min-height:56px;border-radius:99px;box-shadow:0 10px 24px rgba(19,42,69,.25);cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap;z-index:9}
 .fab svg{width:20px;height:20px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#283618;color:#FEFAE0;border-radius:999px !important;font-size:14px;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#132A45;color:#F4F7FB;border-radius:999px !important;font-size:14px;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:30;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.sheet{position:fixed;inset:0;background:rgba(40,54,24,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{position:fixed;inset:0;background:rgba(19,42,69,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.on{display:flex}
-.sheet .in{background:var(--card);width:100%;max-width:480px;border-radius:48px 64px 0 0 / 40px 48px 0 0;padding:20px 18px 26px;max-height:85vh;overflow:auto}
-.sheet textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.6 "Noto Sans KR",sans-serif;background:var(--soft);color:var(--ink)}
+.sheet .in{background:var(--card);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px 26px;max-height:85vh;overflow:auto}
+.sheet textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.6 "IBM Plex Sans KR",sans-serif;background:var(--soft);color:var(--ink)}
 .bt{display:flex;gap:8px;margin-top:10px}
 .bt button{flex:1;min-height:46px;border-radius:12px;border:0;font-weight:500;font-size:15px;cursor:pointer;background:var(--soft);color:var(--ink)}
 .bt button.p{background:var(--blue);color:var(--onp)}
@@ -199,23 +209,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .dhead .num{position:static;box-shadow:none;flex:none}
 .dhead b{font-family:var(--serif);font-size:20px;flex:1}
 .dhead span{color:var(--sub);font-size:14px;white-space:nowrap}
-.dmap{position:relative;height:240px;border-radius:32px 44px 38px 52px;overflow:hidden;margin-bottom:10px;background:var(--map)}
+.dmap{position:relative;height:240px;border-radius:16px;overflow:hidden;margin-bottom:10px;background:var(--map)}
 .dmap .in2{position:absolute;inset:0}
 .dist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:500;font-size:14px;text-decoration:none;color:var(--ink);background:var(--soft);text-align:center;padding:0 6px}
 .links a.k{background:var(--soft);color:var(--ink)}
-.mbtn,.btn,.tab,.f,.dbtn button,.tact button,.mb,.thumb,.mbtn .ic,.card{transition:transform 500ms var(--ease),border-radius 500ms ease-in-out,background-color 500ms ease-in-out}
-.mbtn:hover{border-radius:70px 40px 64px 44px;transform:translateY(-3px)}
-.mbtn:hover .ic{border-radius:var(--blob2)}
-.btn:hover{transform:scale(1.03)}
-.tcard:hover .thumb{border-radius:var(--blob1)}
-.home{position:relative}
-.home::before,.home::after{content:"";position:absolute;z-index:-1;pointer-events:none}
-.home::before{width:220px;height:200px;right:-60px;top:10px;background:light-dark(rgba(221,161,94,.22),rgba(221,161,94,.12));border-radius:var(--blob1)}
-.home::after{width:180px;height:170px;left:-70px;top:300px;background:light-dark(rgba(96,108,56,.16),rgba(96,108,56,.18));border-radius:var(--blob2)}
+.mbtn,.btn,.tab,.f,.tact button{transition:background-color .2s,transform .2s var(--ease)}
+.mbtn:active,.btn:active{transform:scale(.98)}
 .app{overflow-x:clip;position:relative;z-index:0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.mbtn:hover,.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.route .mask{stroke-dashoffset:0}.route .plane{offset-distance:100%}}
 </style>
 </head>
 <body>
@@ -296,10 +299,10 @@ const kk=q=>"https://map.kakao.com/?q="+encodeURIComponent(q);
 const kks=q=>kk(q)+"&map_type=TYPE_SKYVIEW";
 const km2=(u,v)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(v.lat-u.lat),dn=r(v.lng-u.lng);const a=Math.sin(dl/2)**2+Math.cos(r(u.lat))*Math.cos(r(v.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(a))};
 const clone=o=>JSON.parse(JSON.stringify(o));
-const COL={meal:["var(--coral2)","var(--coral)"],stay:["var(--soft)","#8A7F5A"],custom:["var(--soft)","#8A7F5A"]};
+const COL={meal:["var(--coral2)","var(--coral)"],stay:["var(--soft)","#5D6D80"],custom:["var(--soft)","#5D6D80"]};
 const col=c=>COL[c]||["var(--forest2)","var(--forest)"];
 const thumb=(c,ic)=>{const k=col(c);return `<div class="thumb" style="background:${k[0]};color:${k[1]}">${SV(I[ic]||I.pin,1.8)}</div>`};
-const pinCol=c=>c==="meal"?"#BC6C25":c==="stay"||c==="custom"?"#8A7F5A":"#606C38";
+const pinCol=c=>c==="meal"?"#A35F0B":c==="stay"||c==="custom"?"#5D6D80":"#2F6FC4";
 const dayLabel=n=>n===1?"당일치기":`${n-1}박 ${n}일`;
 let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 const app=document.getElementById('app');
@@ -331,18 +334,23 @@ addEventListener('hashchange',route);
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 
 /* ================= 메인 ================= */
+function skyT(){const h=new Date().getHours();return h>=5&&h<8?'dawn':h>=8&&h<17?'day':h>=17&&h<20?'dusk':'night'}
+function skyLine(){return {dawn:'새벽 하늘이에요. 오늘 떠날 곳을 정해 볼까요?',day:'맑은 낮 하늘이에요. 지도에서 갈 곳을 찾아보세요.',dusk:'노을 지는 시간이에요. 내일 일정을 미리 담아 두세요.',night:'밤하늘이에요. 다음 여행을 천천히 계획해 보세요.'}[skyT()]}
 function viewHome(){
  const last=[...TRIPS].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created))[0];
  app.innerHTML=`<section class="home">
-  <span class="brand">Blue Trip</span>
-  <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE9C4"/><stop offset="1" stop-color="#F4D9A6"/></linearGradient></defs><rect width="120" height="120" fill="url(#og)"/>
-   <circle cx="88" cy="30" r="12" fill="#DDA15E"/>
-   <path d="M0 66 C20 44 40 70 62 52 S100 40 120 58 V120 H0Z" fill="#A3AE74"/>
-   <path d="M0 80 C26 64 52 86 80 70 S112 70 120 76 V120 H0Z" fill="#606C38"/>
-   <path d="M0 92 C40 84 80 98 120 90 V120 H0Z" fill="#7FA7A0"/>
-   <g fill="#B9A27A"><ellipse cx="20" cy="94" rx="8" ry="4"/><ellipse cx="40" cy="93" rx="8" ry="4"/><ellipse cx="60" cy="92" rx="8" ry="4"/><ellipse cx="80" cy="93" rx="8" ry="4"/><ellipse cx="100" cy="94" rx="8" ry="4"/></g>
-   <path d="M60 66s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19Z" fill="#BC6C25"/><circle cx="60" cy="47" r="4" fill="#FEFAE0"/></svg></div>
-  <h2>푸른 하늘과 여행,<br><em>Blue Trip</em></h2>
+  <div class="sky" data-t="${skyT()}">
+   <span class="brand">Blue Trip</span>
+   <h2>푸른 하늘과 여행</h2>
+   <p class="when">${skyLine()}</p>
+   <svg class="route" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <mask id="rm"><path class="draw mask" d="M24 120 C120 40 260 30 360 70" style="stroke:#fff;stroke-width:6;fill:none"/></mask>
+    <path class="fly" mask="url(#rm)" d="M24 120 C120 40 260 30 360 70"/>
+    <circle cx="24" cy="120" r="5" fill="#fff"/>
+    <g class="plane"><path d="M-9 0 L9 0 M0 0 L-5 -7 M0 0 L-5 7 M-8 0 L-11 -3 M-8 0 L-11 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+   </svg>
+  </div>
+  <div class="hbody">
   <p class="lead">지도에서 찾고, 일정에 담고, 일행과 나눠요</p>
   <p class="syncln" id="syncln">${syncLine()}</p>
   <div class="menu">
@@ -350,6 +358,7 @@ function viewHome(){
    <a class="mbtn s" href="#trips"><span class="ic">${SV(I.plan)}</span><span class="tx"><b>여행 관리함 <span class="en">Trip Box</span></b><small>저장한 여행 ${TRIPS.length}개 보기</small></span><span class="chev">${SV(I.chev)}</span></a>
   </div>
   ${last?`<div class="recent"><p>최근 여행</p><a class="card tcard" href="#t-${esc(last.id)}" style="text-decoration:none"><div class="top">${thumb('place','suitcase')}<div class="nm"><b>${esc(last.title)}</b><small>${dayLabel(last.days.length)} · ${placeCount(last)}곳${last.start?' · '+esc(last.start):''}</small></div><span class="chev" style="width:22px;color:var(--sub)">${SV(I.chev)}</span></div></a></div>`:''}
+ </div>
  </section>`;
 }
 const topbar=(title,back,right='')=>`<div class="topbar"><a class="ib" href="#${back}" aria-label="뒤로">${SV(I.back)}</a>${title}${right}<a class="ib" href="#home" aria-label="메인으로">${SV(I.home)}</a></div>`;
@@ -424,7 +433,7 @@ function pickBase(i){const r=NLIVE[i];if(!r)return;NEWBASE=clone(r);renderPick()
  document.getElementById('npick').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function renderNres(msg){const el=document.getElementById('nres');if(!el)return;
  if(NEWBASE){el.innerHTML='';drawNewPins();return}
- el.innerHTML=(msg?`<p class="grp" style="font-size:15px;margin:14px 2px 4px">${esc(msg)} <small>핀이나 [선택]을 누르세요</small></p>`:'')+(NLIVE.length?NLIVE.map((r,i)=>`<div class="res"><span class="kpin" style="background:#606C38;flex:none" data-focus="${i}" role="button" tabindex="0" aria-label="지도에서 보기">${i+1}</span><div class="nm" data-focus="${i}" style="cursor:pointer"><b>${esc(r.name)}</b><small>${esc(r.cat||'')}${r.addr?' · '+esc(r.addr):''}</small></div><div class="dbtn"><button type="button" data-pick="${i}">선택</button></div></div>`).join(''):(msg?'<p class="note">검색 결과가 없어요. 지역명이나 주소로 다시 검색해 보세요.</p>':''));
+ el.innerHTML=(msg?`<p class="grp" style="font-size:15px;margin:14px 2px 4px">${esc(msg)} <small>핀이나 [선택]을 누르세요</small></p>`:'')+(NLIVE.length?NLIVE.map((r,i)=>`<div class="res"><span class="kpin" style="background:#2F6FC4;flex:none" data-focus="${i}" role="button" tabindex="0" aria-label="지도에서 보기">${i+1}</span><div class="nm" data-focus="${i}" style="cursor:pointer"><b>${esc(r.name)}</b><small>${esc(r.cat||'')}${r.addr?' · '+esc(r.addr):''}</small></div><div class="dbtn"><button type="button" data-pick="${i}">선택</button></div></div>`).join(''):(msg?'<p class="note">검색 결과가 없어요. 지역명이나 주소로 다시 검색해 보세요.</p>':''));
  drawNewPins()}
 function drawNewPins(){if(!K||!nmap)return;NOV.forEach(o=>o.setMap(null));NOV=[];if(nmark){nmark.setMap(null);nmark=null}
  if(NEWBASE&&NEWBASE.lat){const ll=new kakao.maps.LatLng(NEWBASE.lat,NEWBASE.lng);nmark=new kakao.maps.CustomOverlay({position:ll,content:pinEl('숙','stay','sel',null),yAnchor:.5,zIndex:9});nmark.setMap(nmap);nmap.setLevel(4);nmap.panTo(ll);return}
@@ -479,9 +488,9 @@ function drawMap(){
  const pad=.012;a-=pad;b+=pad;c-=pad*2.5;e+=pad*2.5;
  const X=l=>36+(l-c)/(e-c)*(W-72),Y=l=>44+(b-l)/(b-a)*(H-80);
  let g=`<path d="M${W*.05} ${H*.25} C${W*.3} ${H*.1},${W*.5} ${H*.5},${W*.95} ${H*.35}" style="stroke:var(--road);stroke-width:5;fill:none"/><path d="M${W*.15} ${H} C${W*.3} ${H*.6},${W*.55} ${H*.7},${W*.6} 0" style="stroke:var(--road);stroke-width:7;fill:none"/>`;
- g+=`<polyline points="${items.map(p=>X(p.lng).toFixed(1)+','+Y(p.lat).toFixed(1)).join(' ')}" style="fill:none;stroke:light-dark(#7C7468,#DDA15E);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/>`;
+ g+=`<polyline points="${items.map(p=>X(p.lng).toFixed(1)+','+Y(p.lat).toFixed(1)).join(' ')}" style="fill:none;stroke:light-dark(#2F6FC4,#8DB8EE);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/>`;
  L.forEach((i,idx)=>{const p=itemPlace(i);if(!p.lat)return;const x=X(p.lng),y=Y(p.lat),on=idx===st.sel;
-  g+=`<g class="pinhit" data-pin="${idx}" tabindex="0" role="button" aria-label="${idx+1}번 ${esc(p.name)} 상세 보기"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?18:14}" fill="${pinCol(p.c)}" stroke="${on?'#DDA15E':'#fff'}" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" pointer-events="none">${idx+1}</text></g>`});
+  g+=`<g class="pinhit" data-pin="${idx}" tabindex="0" role="button" aria-label="${idx+1}번 ${esc(p.name)} 상세 보기"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?18:14}" fill="${pinCol(p.c)}" stroke="${on?'#E0A33A':'#fff'}" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" pointer-events="none">${idx+1}</text></g>`});
  s.innerHTML=g;setLinks(items);
 }
 function setLinks(items){const f=items.find(p=>p.c!=='stay')||items[0]||{name:T.title};const a=document.getElementById('nvAll'),b=document.getElementById('kkAll');if(a){a.href=nv(qOf(f));b.href=kks(qOf(f))}}
@@ -610,7 +619,7 @@ function drawKakao(){
  const L=T.days[d]||[],path=[],bounds=new kakao.maps.LatLngBounds();
  L.forEach((i,idx)=>{const p=itemPlace(i);if(!p.lat)return;const ll=new kakao.maps.LatLng(p.lat,p.lng);path.push(ll);bounds.extend(ll);
   const ov=new kakao.maps.CustomOverlay({position:ll,content:pinEl(idx+1,p.c,idx===st.sel?'sel':'',()=>openDetail(idx)),yAnchor:.5,zIndex:idx===st.sel?10:1});ov.setMap(kmap);kov.push(ov)});
- if(path.length>1){kline=new kakao.maps.Polyline({path,strokeWeight:4,strokeColor:'#BC6C25',strokeOpacity:.85,strokeStyle:'shortdash'});kline.setMap(kmap)}
+ if(path.length>1){kline=new kakao.maps.Polyline({path,strokeWeight:4,strokeColor:'#2F6FC4',strokeOpacity:.85,strokeStyle:'shortdash'});kline.setMap(kmap)}
  const key=T.id+d+JSON.stringify(L.map(i=>i.k||i.name||'b'));
  if(st.sel!=null){const p=itemPlace(L[st.sel]||{});if(p.lat)kmap.panTo(new kakao.maps.LatLng(p.lat,p.lng))}
  else if(key!==lastKey){if(path.length>1)kmap.setBounds(bounds,50,40,40,40);else if(path.length===1){kmap.setLevel(5);kmap.setCenter(path[0])}}
